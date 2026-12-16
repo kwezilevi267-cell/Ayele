@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111114">
+  <meta name="description" content="AYELE MUSIC — African music, global sound. Discover music and live concerts.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>AYELE MUSIC</title>
+  <style>
+    :root{--bg:#101114;--panel:#1b1c21;--panel2:#24252b;--gold:#d9a441;--cream:#f6f0e6;--muted:#aaaab2;--line:#33343b}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input{font:inherit}button{cursor:pointer}a{color:inherit}.app{max-width:1100px;margin:auto;padding:20px 20px 110px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:11px}.mark{width:43px;height:43px;border-radius:13px;background:var(--gold);color:#171717;display:grid;place-items:center;font-weight:900;font-size:25px}
+    .brand strong{display:block;letter-spacing:3px;font-size:19px}.brand small{color:var(--gold);letter-spacing:4px;font-size:9px}
+    .pill{border:1px solid #5d4b2d;color:var(--gold);border-radius:99px;padding:6px 11px;font-size:11px;font-weight:700;letter-spacing:1px}
+    nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}nav button,.chip{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 15px;border-radius:99px}
+    nav button.active,.chip.active{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}
+    h1{font-size:clamp(30px,5vw,48px);line-height:1.06;margin:8px 0}h2{font-size:23px;margin:28px 0 14px}h3{font-size:16px;margin:10px 0 3px}
+    p{color:var(--muted);margin:5px 0}.hero{background:linear-gradient(120deg,#302519,#17191f 70%);border:1px solid #4a3b27;border-radius:22px;padding:28px;margin-bottom:25px}
+    .eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px}.hero p{max-width:560px}.btn{border:0;border-radius:12px;background:var(--gold);color:#171717;padding:11px 16px;font-weight:800;margin-top:13px}
+    .btn.secondary{background:var(--panel2);color:var(--cream);border:1px solid var(--line)}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+    input{background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--cream);padding:12px 14px;min-width:0;flex:1}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.chip{padding:7px 12px;font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px}.music-card,.event-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:11px;min-width:0}
+    .cover{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#79552c,#24252b);position:relative}
+    .cover img{width:100%;height:100%;object-fit:cover}.cover .fallback{font-size:40px;color:#fff9}
+    .music-card button.play{width:100%;margin-top:10px;background:var(--panel2);border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:9px}
+    .music-card small,.event-card small{color:var(--muted)}.event-art{height:125px;border-radius:11px;background:linear-gradient(135deg,#47311c,#232b35);display:grid;place-items:center;font-size:37px}
+    .event-card .event-meta{font-size:12px;color:var(--muted);margin-top:8px}.tag{display:inline-block;border:1px solid #5d4b2d;color:var(--gold);border-radius:6px;padding:3px 7px;font-size:10px;margin-top:9px}
+    .notice{border:1px solid #66502c;background:#282217;color:#e9d7b4;border-radius:12px;padding:12px 14px;font-size:12px;margin:15px 0}
+    .empty{padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+    .player{position:fixed;bottom:0;left:0;right:0;background:#191a1f;border-top:1px solid var(--line);padding:12px 18px;display:flex;align-items:center;gap:14px;z-index:5}
+    .player .now{min-width:0;flex:1}.player strong,.player small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player small{color:var(--muted)}
+    .player button{background:var(--gold);border:0;border-radius:50%;width:40px;height:40px;font-weight:900}
+    .section{display:none}.section.active{display:block}.concert-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    footer{color:#777;font-size:11px;text-align:center;margin-top:40px}
+    @media(min-width:760px){.app{padding-top:28px}.hero{padding:42px}.grid{grid-template-columns:repeat(auto-fill,minmax(185px,1fr))}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="mark">A</div><div><strong>AYELE</strong><small>M U S I C</small></div></div>
+    <span class="pill">EARLY ACCESS</span>
+  </header>
+  <nav aria-label="Main navigation">
+    <button class="active" data-tab="home">Home</button>
+    <button data-tab="explore">Explore</button>
+    <button data-tab="concerts">Concerts</button>
+    <button data-tab="library">Library</button>
+    <button data-tab="profile">Profile</button>
+  </nav>
+
+  <main>
+    <section id="home" class="section active">
+      <div class="hero">
+        <div class="eyebrow">AFRICA IN EVERY RHYTHM</div>
+        <h1>Feel the rhythm.<br>Find your sound.</h1>
+        <p>Discover Ugandan and African independent artists, new releases and live music experiences.</p>
+        <button class="btn" data-go="explore">Explore music →</button>
+        <button class="btn secondary" data-go="concerts">Find concerts</button>
+      </div>
+      <h2>Featured music</h2>
+      <div class="grid" id="homeTracks"></div>
+      <h2>Live music near you</h2>
+      <div class="notice">Concert listings will show verified events when the event feed is connected. Demo listings are clearly labelled.</div>
+      <div class="grid" id="homeEvents"></div>
+    </section>
+
+    <section id="explore" class="section">
+      <h1>Explore</h1><p>Find songs, artists and sounds.</p>
+      <div class="toolbar"><input id="search" type="search" placeholder="Search songs, artists or genres…"></div>
+      <div class="chips" id="genreChips"></div>
+      <div class="grid" id="exploreTracks"></div>
+    </section>
+
+    <section id="concerts" class="section">
+      <div class="concert-head"><div><div class="eyebrow">LIVE MUSIC</div><h1>Concerts around you</h1><p>Discover live shows and music events in your area.</p></div>
+        <button class="btn" id="locate">Use my location</button>
+      </div>
+      <div class="toolbar"><input id="city" value="Kampala, Uganda" aria-label="Concert city or area"><button class="btn secondary" id="searchEvents">Search area</button></div>
+      <div class="notice" id="locationNote">Showing the Kampala starting area. Location access is optional. Your precise location is not stored by this starter app.</div>
+      <div class="chips"><button class="chip active">All concerts</button><button class="chip">This week</button><button class="chip">Afrobeats</button><button class="chip">Amapiano</button></div>
+      <div class="notice">These are sample event cards for layout testing, not confirmed upcoming concerts. Connect a verified event provider or enter confirmed event details before publishing listings or selling tickets.</div>
+      <div class="grid" id="events"></div>
+    </section>
+
+    <section id="library" class="section">
+      <h1>Your library</h1><p>Keep your favourites close.</p>
+      <h2>Liked songs</h2><div class="grid" id="likedTracks"></div>
+      <h2>Your playlists</h2><div class="empty">Playlist creation and account syncing will be connected in the next development stage.</div>
+    </section>
+
+    <section id="profile" class="section">
+      <h1>Your AYELE account</h1>
+      <div class="hero"><div class="eyebrow">LISTENER PROFILE</div><h2>Welcome to AYELE MUSIC</h2><p>Account registration, artist profiles and Premium subscriptions will be enabled when the secure backend is connected.</p></div>
+      <h2>Coming next</h2><p>Sign in · Follow artists · Premium · Listening history · Artist submissions</p>
+    </section>
+  </main>
+  <footer>AYELE MUSIC · Prototype build · Music and event services are not yet connected.</footer>
+</div>
+
+<div class="player">
+  <div class="now"><strong id="nowTitle">Choose a track</strong><small id="nowArtist">AYELE MUSIC</small></div>
+  <button id="playBtn" aria-label="Play or pause">▶</button>
+</div>
+
+<script>
+const tracks = [
+ {title:"African Queen",artist:"2Baba",genre:"Afrobeats",art:"https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500"},
+ {title:"Water",artist:"Tyla",genre:"Amapiano",art:"https://images.unsplash.com/photo-1534447677768-be436bb09401?w=500"},
+ {title:"Sitya Loss",artist:"Eddy Kenzo",genre:"Ugandan",art:"https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=500"},
+ {title:"Essence",artist:"Wizkid ft. Tems",genre:"Afrobeats",art:"https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=500"},
+ {title:"Calm Down",artist:"Rema",genre:"Afrobeats",art:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500"},
+ {title:"Last Last",artist:"Burna Boy",genre:"Afrobeats",art:"https://images.unsplash.com/photo-1506157786151-b8491531f063?w=500"},
+ {title:"People",artist:"Libianca",genre:"Afro-soul",art:"https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=500"},
+ {title:"Unavailable",artist:"Davido",genre:"Afrobeats",art:"https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=500"}
+];
+const events = [
+ {name:"AYELE Live Sessions — Sample",date:"Date to be confirmed",venue:"Kampala · Venue to be confirmed",genre:"Afrobeats",status:"DEMO EVENT"},
+ {name:"African Sounds Night — Sample",date:"Date to be confirmed",venue:"Entebbe · Venue to be confirmed",genre:"Afro-fusion",status:"DEMO EVENT"},
+ {name:"Amapiano Sundown — Sample",date:"Date to be confirmed",venue:"Kampala · Venue to be confirmed",genre:"Amapiano",status:"DEMO EVENT"}
+];
+let liked = JSON.parse(localStorage.getItem("ayele-liked")||"[]"), current = null, playing=false, genre="All";
+function card(t){return `<article class="music-card"><div class="cover"><img loading="lazy" src="${t.art}" alt="Decorative artwork for ${t.title}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=&quot;fallback&quot;>♫</span>')"></div><h3>${t.title}</h3><small>${t.artist} · ${t.genre}</small><button class="play" data-play="${tracks.indexOf(t)}">▶ Play preview</button><button class="play" data-like="${tracks.indexOf(t)}">${liked.includes(tracks.indexOf(t))?'♥ Liked':'♡ Like'}</button></article>`}
+function eventCard(e){return `<article class="event-card"><div class="event-art">♫</div><span class="tag">${e.status}</span><h3>${e.name}</h3><div class="event-meta">◷ ${e.date}<br>⌖ ${e.venue}<br>♪ ${e.genre}</div></article>`}
+function render(){
+ document.getElementById("homeTracks").innerHTML=tracks.slice(0,4).map(card).join("");
+ document.getElementById("homeEvents").innerHTML=events.slice(0,2).map(eventCard).join("");
+ document.getElementById("events").innerHTML=events.map(eventCard).join("");
+ document.getElementById("likedTracks").innerHTML=tracks.filter((t,i)=>liked.includes(i)).map(card).join("")||'<div class="empty">No liked songs yet. Explore music and tap Like.</div>';
+ const q=(document.getElementById("search")?.value||"").toLowerCase();
+ document.getElementById("exploreTracks").innerHTML=tracks.filter(t=>(genre==="All"||t.genre===genre)&&`${t.title} ${t.artist} ${t.genre}`.toLowerCase().includes(q)).map(card).join("")||'<div class="empty">No matching tracks found.</div>';
+}
+function showTab(tab){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===tab));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));window.scrollTo({top:0,behavior:"smooth"});if(tab==="explore")render()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.go)));
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("genreChips").innerHTML=["All","Afrobeats","Amapiano","Ugandan","Afro-soul"].map(g=>`<button class="chip ${g==="All"?"active":""}" data-genre="${g}">${g}</button>`).join("");
+document.getElementById("genreChips").addEventListener("click",e=>{if(e.target.dataset.genre){genre=e.target.dataset.genre;document.querySelectorAll("[data-genre]").forEach(b=>b.classList.toggle("active",b.dataset.genre===genre));render()}});
+document.body.addEventListener("click",e=>{
+ const p=e.target.closest("[data-play]");if(p){const t=tracks[+p.dataset.play];current=t;document.getElementById("nowTitle").textContent=t.title;document.getElementById("nowArtist").textContent=t.artist+" · Preview not connected yet";playing=false;document.getElementById("playBtn").textContent="▶"}
+ const l=e.target.closest("[data-like]");if(l){const i=+l.dataset.like;liked=liked.includes(i)?liked.filter(x=>x!==i):[...liked,i];localStorage.setItem("ayele-liked",JSON.stringify(liked));render()}
+});
+document.getElementById("playBtn").addEventListener("click",()=>{if(!current){document.getElementById("nowArtist").textContent="Choose a track first";return}playing=!playing;document.getElementById("playBtn").textContent=playing?"Ⅱ":"▶";document.getElementById("nowArtist").textContent=playing?"Playback is a demo until audio is connected":"Preview not connected yet"});
+document.getElementById("locate").addEventListener("click",()=>{const note=document.getElementById("locationNote");if(!navigator.geolocation){note.textContent="Location is not supported by this browser. Enter your area manually.";return}note.textContent="Requesting location permission…";navigator.geolocation.getCurrentPosition(pos=>{note.textContent=`Location permission granted. Coordinates received for this session; connect a concert provider to search nearby verified events. (Approx. ${pos.coords.latitude.toFixed(2)}, ${pos.coords.longitude.toFixed(2)})`},()=>{note.textContent="Location was not shared. You can still search by entering your city or area."},{timeout:10000})});
+document.getElementById("searchEvents").addEventListener("click",()=>{document.getElementById("locationNote").textContent="Area selected: "+document.getElementById("city").value+". Live event listings need a verified concert-data connection."});
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+render();
+</script>
+</body>
+</html>
