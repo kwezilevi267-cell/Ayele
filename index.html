@@ -149,7 +149,17 @@ let liked = JSON.parse(localStorage.getItem("ayele-liked")||"[]"), current = nul
 function card(t){return `<article class="music-card"><div class="cover"><img loading="lazy" src="${t.art}" alt="Decorative artwork for ${t.title}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=&quot;fallback&quot;>♫</span>')"></div><h3>${t.title}</h3><small>${t.artist} · ${t.genre}</small><button class="play" data-play="${tracks.indexOf(t)}">▶ Play preview</button><button class="play" data-like="${tracks.indexOf(t)}">${liked.includes(tracks.indexOf(t))?'♥ Liked':'♡ Like'}</button></article>`}
 function eventCard(e){return `<article class="event-card"><div class="event-art">♫</div><span class="tag">${e.status}</span><h3>${e.name}</h3><div class="event-meta">◷ ${e.date}<br>⌖ ${e.venue}<br>♪ ${e.genre}</div></article>`}
 function render(){
- document.getElementById("homeTracks").innerHTML=tracks.slice(0,4).map(card).join("");
+ document.getElementById("homeTracks").innerHTML=tracks.slice(0,4).map(card).join("");document.getElementById("trendingTracks").innerHTML =
+trendingTracks.map(t => `
+<article class="music-card">
+<div class="cover">
+<img src="${t.art}" alt="${t.title}">
+</div>
+<h3>${t.title}</h3>
+<small>${t.artist}</small>
+<p>🔥 ${t.genre}</p>
+</article>
+`).join("");
  document.getElementById("homeEvents").innerHTML=events.slice(0,2).map(eventCard).join("");
  document.getElementById("events").innerHTML=events.map(eventCard).join("");
  document.getElementById("likedTracks").innerHTML=tracks.filter((t,i)=>liked.includes(i)).map(card).join("")||'<div class="empty">No liked songs yet. Explore music and tap Like.</div>';
