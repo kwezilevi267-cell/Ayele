@@ -48,7 +48,7 @@
   </header>
   <nav aria-label="Main navigation">
     <button class="active" data-tab="home">Home</button>
-    <button data-tab="explore">Explore</button>
+    <button data-tab="explore">Explore</button><button data-tab="dj">🎧 AYELE DJ</button>
     <button data-tab="concerts">Concerts</button>
     <button data-tab="library">Library</button>
     <button data-tab="profile">Profile</button>
@@ -78,7 +78,27 @@
       <div class="chips" id="genreChips"></div>
       <div class="grid" id="exploreTracks"></div>
     </section>
+<section id="dj" class="section">
+  <h1>🎧 AYELE DJ</h1>
+  <p>Your music. Your mood. Your DJ.</p>
 
+  <h2>Choose your DJ</h2>
+  <div class="grid">
+    <button onclick="selectDJ('HER')">👩 HER — The Queen</button>
+    <button onclick="selectDJ('HIM')">👨 HIM — The King</button>
+  </div>
+
+  <h2>How are you feeling?</h2>
+  <div class="grid">
+    <button onclick="selectMood('Happy')">😊 Happy</button>
+    <button onclick="selectMood('Sad')">💙 Sad</button>
+    <button onclick="selectMood('Romantic')">❤️ Romantic</button>
+    <button onclick="selectMood('Energetic')">🔥 Energetic</button>
+    <button onclick="selectMood('Relaxed')">🌿 Relaxed</button>
+  </div>
+
+  <p id="djMessage">Choose your DJ and mood to begin.</p>
+</section>
     <section id="concerts" class="section">
       <div class="concert-head"><div><div class="eyebrow">LIVE MUSIC</div><h1>Concerts around you</h1><p>Discover live shows and music events in your area.</p></div>
         <button class="btn" id="locate">Use my location</button>
@@ -147,7 +167,33 @@ const events = [
 ];
 let liked = JSON.parse(localStorage.getItem("ayele-liked")||"[]"), current = null, playing=false, genre="All";
 function card(t){return `<article class="music-card"><div class="cover"><img loading="lazy" src="${t.art}" alt="Decorative artwork for ${t.title}" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('beforeend','<span class=&quot;fallback&quot;>♫</span>')"></div><h3>${t.title}</h3><small>${t.artist} · ${t.genre}</small><button class="play" data-play="${tracks.indexOf(t)}">▶ Play preview</button><button class="play" data-like="${tracks.indexOf(t)}">${liked.includes(tracks.indexOf(t))?'♥ Liked':'♡ Like'}</button></article>`}
-function eventCard(e){return `<article class="event-card"><div class="event-art">♫</div><span class="tag">${e.status}</span><h3>${e.name}</h3><div class="event-meta">◷ ${e.date}<br>⌖ ${e.venue}<br>♪ ${e.genre}</div></article>`}
+function eventCard(e){return `<article class="event-card"><div class="event-art">♫</div><span class="tag">${e.status}</span><h3>${e.name}</h3><div class="event-meta">◷ ${e.date}<br>⌖ ${e.venue}<br>♪ ${e.genre}</div></article>`}let selectedDJ = "";
+let selectedMood = "";
+
+function selectDJ(dj) {
+  selectedDJ = dj;
+  updateDJ();
+}
+
+function selectMood(mood) {
+  selectedMood = mood;
+  updateDJ();
+}
+
+function updateDJ() {
+  const message = document.getElementById("djMessage");
+
+  if (!selectedDJ || !selectedMood) {
+    message.textContent = "Choose your DJ and mood to begin.";
+    return;
+  }
+
+  const djName = selectedDJ === "HER" ? "HER 👩" : "HIM 👨";
+
+  message.textContent = djName + 
+    " says: I hear you! You're feeling " + selectedMood +
+    ". Let me find the perfect music for your mood. 🎶";
+}
 function render(){
  document.getElementById("homeTracks").innerHTML=tracks.slice(0,4).map(card).join("");document.getElementById("trendingTracks").innerHTML =
 trendingTracks.map(t => `
