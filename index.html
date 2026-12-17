@@ -189,7 +189,29 @@ function selectMood(mood) {
   updateDJ();
 }
 
-function updateDJ() {
+function updateDJ() {function updateDJ() {
+  const message = document.getElementById("djMessage");
+  const language = document.getElementById("djLanguage").value;
+
+  if (!selectedDJ || !selectedMood) {
+    message.textContent = "Choose your DJ and mood to begin.";
+    return;
+  }
+
+  const djName = selectedDJ === "HER" ? "HER 👩" : "HIM 👨";
+
+  const greetings = {
+    English: "I hear you! Let's find music for your mood.",
+    Luganda: "Nkuwulidde! Ka tulonde ennyimba ezikwatagana n'embeera yo.",
+    Swahili: "Nimekusikia! Tuchague muziki unaolingana na hisia zako.",
+    Yoruba: "Mo gbo e! E je ka yan orin to ba inu re mu.",
+    Zulu: "Ngiyakuzwa! Asikhethe umculo ohambisana nemizwa yakho.",
+    French: "Je t'écoute ! Trouvons la musique qui correspond à ton humeur.",
+    Portuguese: "Estou a ouvir! Vamos encontrar música para o teu humor."
+  };
+
+  message.textContent = djName + " says: " + greetings[language];
+}document.getElementById("djLanguage").addEventListener("change", updateDJ);
   const message = document.getElementById("djMessage");
 
   if (!selectedDJ || !selectedMood) {
